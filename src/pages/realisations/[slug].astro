@@ -24,27 +24,27 @@ const { cas, suivant } = Astro.props;
 
     <div class="conteneur corps">
       <section>
-        <h2>Le contexte</h2>
+        <h2 data-reveal>Le contexte</h2>
         <p class="lisible">{cas.contexte}</p>
       </section>
 
       <section>
-        <h2>Ce que j'ai fait</h2>
+        <h2 data-reveal>Ce que j'ai fait</h2>
         <ul class="actions lisible">
           {cas.actions.map((a) => <li>{a}</li>)}
         </ul>
       </section>
 
       <section>
-        <h2>Les résultats</h2>
+        <h2 data-reveal>Les résultats</h2>
         <ul class={`resultats resultats--${cas.couleur}`}>
-          {cas.resultats.map((r) => (
-            <li><strong>{r.valeur}</strong> {r.libelle}</li>
+          {cas.resultats.map((r, i) => (
+            <li data-reveal style={`--delai:${i * 0.1}s`}><strong data-compteur>{r.valeur}</strong> {r.libelle}</li>
           ))}
         </ul>
       </section>
 
-      <section class="pour-vous">
+      <section class="pour-vous" data-reveal>
         <h2>Ce que ça change pour vous</h2>
         <p>{cas.pourVous}</p>
       </section>

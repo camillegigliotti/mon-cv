@@ -23,6 +23,7 @@ export const accroche = {
 // Les petites étiquettes qui se rangent toute seules dans l'animation d'accueil.
 export const idees = {
   colonnes: ['Maintenant', 'Ensuite', 'Plus tard'],
+  conclusion: 'Une feuille de route claire, partagée par tous.',
   etiquettes: [
     { texte: 'Le client veut une appli', colonne: 0, couleur: 'framboise' },
     { texte: 'Et si on testait ?', colonne: 0, couleur: 'mimosa' },

@@ -19,6 +19,12 @@ const { titre, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#2b1638" />
+    <script is:inline>
+      // Les animations ne s'activent que si le visiteur ne les a pas désactivées sur son appareil.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anime');
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
   </head>
   <body>
@@ -28,5 +34,45 @@ const { titre, description } = Astro.props;
       <slot />
     </main>
     <Pied />
+    <script>
+      // Apparition des éléments au défilement, et chiffres qui "comptent" jusqu'à leur valeur.
+      const anime = document.documentElement.classList.contains('anime');
+      const cibles = document.querySelectorAll('[data-reveal], [data-reveal-etapes], [data-compteur]');
+
+      function compter(el) {
+        const texte = el.textContent.trim();
+        const m = texte.match(/^([+−-]?)(\d(?:[\d\s\u00a0\u202f]*\d)?(?:,\d+)?)(.*)$/s);
+        if (!m) return;
+        const [, signe, nombre, suite] = m;
+        const decimales = nombre.includes(',') ? nombre.split(',')[1].length : 0;
+        const cible = parseFloat(nombre.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+        const format = (v) => v.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+        const duree = 1200;
+        const debut = performance.now();
+        el.setAttribute('aria-label', texte);
+        const pas = (t) => {
+          const p = Math.min((t - debut) / duree, 1);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = signe + format(cible * e) + suite;
+          if (p < 1) requestAnimationFrame(pas);
+          else el.textContent = texte;
+        };
+        requestAnimationFrame(pas);
+      }
+
+      if (anime && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entrees) => {
+          entrees.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('visible');
+            if (e.target.hasAttribute('data-compteur')) compter(e.target);
+            obs.unobserve(e.target);
+          });
+        }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+        cibles.forEach((el) => obs.observe(el));
+      } else {
+        cibles.forEach((el) => el.classList.add('visible'));
+      }
+    </script>
   </body>
 </html>

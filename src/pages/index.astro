@@ -43,17 +43,21 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
           </div>
         ))}
       </div>
-      <button class="tableau__rejouer" type="button" data-rejouer>Remettre les idées en vrac</button>
+      <div class="tableau__pied">
+        <p class="tableau__conclusion">{idees.conclusion}</p>
+        <button class="tableau__rejouer" type="button" data-rejouer>Rejouer</button>
+      </div>
     </div>
   </section>
 
   <!-- Ce que je peux faire pour vous -->
   <section id="ce-que-je-fais" class="situations conteneur">
-    <h2>Ce que je peux faire pour vous</h2>
+    <h2 data-reveal>Ce que je peux faire pour vous</h2>
     <ul class="situations__liste">
-      {situations.map((s) => (
-        <li class="situation">
+      {situations.map((s, i) => (
+        <li class={`situation situation--${['framboise', 'mimosa', 'canard', 'framboise', 'mimosa'][i]}`} data-reveal-etapes>
           <h3>{s.probleme}</h3>
+          <span class="situation__trait" aria-hidden="true"></span>
           <p>{s.reponse}</p>
         </li>
       ))}
@@ -63,10 +67,10 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   <!-- Pourquoi moi -->
   <section class="atouts">
     <div class="conteneur">
-      <h2>Pourquoi moi</h2>
+      <h2 data-reveal>Pourquoi moi</h2>
       <div class="atouts__grille">
         {atouts.map((a, i) => (
-          <div class="atout">
+          <div class="atout" data-reveal style={`--delai:${i * 0.15}s`}>
             <span class={`atout__pastille atout__pastille--${['framboise', 'mimosa', 'canard'][i]}`} aria-hidden="true"></span>
             <h3>{a.titre}</h3>
             <p>{a.texte}</p>
@@ -78,16 +82,16 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
 
   <!-- Réalisations -->
   <section id="realisations" class="realisations conteneur">
-    <h2>Trois histoires qui le prouvent</h2>
+    <h2 data-reveal>Trois histoires qui le prouvent</h2>
     <div class="realisations__grille">
-      {realisations.map((r) => (
-        <a class={`cas cas--${r.couleur}`} href={lien(`realisations/${r.slug}/`)}>
+      {realisations.map((r, i) => (
+        <a data-reveal style={`--delai:${i === 0 ? 0 : (i - 1) * 0.15}s`} class={`cas cas--${r.couleur}`} href={lien(`realisations/${r.slug}/`)}>
           <div class="cas__haut">
             <h3>{r.nom}</h3>
             <p class="cas__role">{r.role}</p>
           </div>
           <p class="cas__resume">{r.resume}</p>
-          <p class="cas__chiffre"><strong>{r.chiffreCle.valeur}</strong> {r.chiffreCle.libelle}</p>
+          <p class="cas__chiffre"><strong data-compteur>{r.chiffreCle.valeur}</strong> {r.chiffreCle.libelle}</p>
           <span class="cas__lire">Lire l'histoire</span>
         </a>
       ))}
@@ -96,10 +100,10 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
 
   <!-- Parcours -->
   <section id="parcours" class="parcours conteneur">
-    <h2>Mon parcours</h2>
+    <h2 data-reveal>Mon parcours</h2>
     <ol class="frise">
       {parcours.map((p) => (
-        <li class="frise__etape">
+        <li class="frise__etape" data-reveal>
           <p class="frise__dates">{p.dates}</p>
           <div>
             <h3>{p.poste}, <span class="frise__entreprise">{p.entreprise}</span></h3>
@@ -140,7 +144,7 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   <!-- Contact -->
   <section id="contact" class="contact">
     <div class="conteneur">
-      <h2>Un produit à lancer, une équipe à structurer&nbsp;? Écrivez-moi.</h2>
+      <h2 data-reveal>Un produit à lancer, une équipe à structurer&nbsp;? Écrivez-moi.</h2>
       <a class="contact__email" href={`mailto:${moi.email}`}>{moi.email}</a>
       <p>{moi.poste} chez {moi.cabinet}, basée à {moi.ville}.</p>
     </div>
@@ -227,14 +231,29 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   @keyframes apparaitre { from { opacity: 0; } to { opacity: 1; } }
   @keyframes apparaitre-bis { from { opacity: 0; } to { opacity: 1; } }
 
+  .tableau__pied {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    margin-top: 1rem; min-height: 2.5rem;
+  }
+  .tableau__conclusion {
+    font-family: var(--serif); font-size: 1.15rem;
+    padding-left: 1.6rem; position: relative;
+    animation: apparaitre 0.6s ease-out 2.3s both;
+  }
+  .tableau__conclusion::before {
+    content: ''; position: absolute; left: 0; top: 0.35em;
+    width: 1rem; height: 0.55rem; border-left: 3px solid var(--canard); border-bottom: 3px solid var(--canard);
+    transform: rotate(-45deg);
+  }
+  .tableau.rejoue .tableau__conclusion { animation-name: apparaitre-bis; animation-delay: 1.9s; }
   .tableau__rejouer {
-    margin-top: 1rem; background: none; border: 0; padding: 0.25rem 0;
+    flex-shrink: 0; background: none; border: 0; padding: 0.25rem 0;
     font: inherit; font-size: 0.9rem; color: var(--prune-doux);
     text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .etiquette, .tableau__titre { animation: none !important; }
+    .etiquette, .tableau__titre, .tableau__conclusion { animation: none !important; }
     .tableau__rejouer { display: none; }
   }
 
@@ -242,10 +261,25 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   .situations { padding-block: clamp(3rem, 7vw, 6rem); }
   .situations__liste { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 2px solid var(--prune); }
   .situation {
-    display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem 3rem;
+    display: grid; grid-template-columns: 1fr 4rem 1.15fr; gap: 1rem 2rem; align-items: start;
     padding-block: 1.75rem; border-bottom: 1px solid var(--lavande);
   }
   .situation p { color: var(--prune-doux); max-width: 36rem; }
+  .situation__trait {
+    display: block; height: 4px; border-radius: 4px; margin-top: 0.85rem;
+    transform-origin: left center;
+  }
+  .situation--framboise .situation__trait { background: var(--framboise); }
+  .situation--mimosa .situation__trait { background: var(--mimosa); }
+  .situation--canard .situation__trait { background: var(--canard); }
+
+  /* Animation : le problème apparaît, le trait se dessine, puis la solution arrive */
+  :global(.anime) .situation h3 { opacity: 0; transform: translateX(-20px); transition: opacity 0.6s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :global(.anime) .situation__trait { transform: scaleX(0); transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1) 0.45s; }
+  :global(.anime) .situation p { opacity: 0; transform: translateX(20px); transition: opacity 0.6s 0.85s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s; }
+  :global(.anime) .situation:global(.visible) h3,
+  :global(.anime) .situation:global(.visible) p { opacity: 1; transform: none; }
+  :global(.anime) .situation:global(.visible) .situation__trait { transform: scaleX(1); }
 
   /* ── Atouts ─────────────────────────── */
   .atouts { background: var(--lavande); padding-block: clamp(3rem, 7vw, 6rem); }
@@ -324,6 +358,7 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   @media (max-width: 900px) {
     .accueil, .audela__grille { grid-template-columns: 1fr; }
     .situation { grid-template-columns: 1fr; }
+    .situation__trait { width: 4rem; margin-top: 0; }
     .atouts__grille { grid-template-columns: 1fr; gap: 2rem; }
     .realisations__grille { grid-template-columns: 1fr; }
     .frise__etape { grid-template-columns: 1fr; }
