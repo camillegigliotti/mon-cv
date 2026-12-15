@@ -1,0 +1,39 @@
+---
+import { moi } from '../data/contenu.js';
+import { lien } from '../utils.js';
+---
+<header class="entete">
+  <div class="conteneur entete__ligne">
+    <a class="entete__nom" href={lien('')}>{moi.nom}</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href={lien('#ce-que-je-fais')}>Ce que je fais</a></li>
+        <li><a href={lien('#realisations')}>Réalisations</a></li>
+        <li><a href={lien('#parcours')}>Parcours</a></li>
+        <li><a href={lien('#au-dela')}>Au-delà du produit</a></li>
+        <li><a class="entete__contact" href={lien('#contact')}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .entete { padding-block: 1.25rem; }
+  .entete__ligne {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .entete__nom {
+    font-family: var(--serif); font-size: 1.35rem; text-decoration: none;
+  }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  .entete__contact {
+    padding: 0.35em 1em; border-radius: 999px; background: var(--prune); color: var(--blanc);
+  }
+  .entete__contact:hover { background: var(--framboise); text-decoration: none; }
+  @media (max-width: 760px) {
+    nav li:not(:last-child) { display: none; }
+  }
+</style>

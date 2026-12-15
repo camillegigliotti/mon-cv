@@ -1,0 +1,16 @@
+---
+import { moi } from '../data/contenu.js';
+import { lien } from '../utils.js';
+const annee = new Date().getFullYear();
+---
+<footer class="pied">
+  <div class="conteneur pied__ligne">
+    <p>© {annee} {moi.nom}, {moi.ville}</p>
+    <a href={lien('mentions-legales/')}>Mentions légales</a>
+  </div>
+</footer>
+
+<style>
+  .pied { background: var(--prune); color: var(--lavande); padding-block: 1.5rem; font-size: 0.95rem; }
+  .pied__ligne { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+</style>

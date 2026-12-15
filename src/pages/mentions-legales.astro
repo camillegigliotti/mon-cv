@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { moi } from '../data/contenu.js';
+import { lien } from '../utils.js';
+---
+<Base titre={`Mentions légales | ${moi.nom}`} description="Mentions légales du site de Camille Gigliotti.">
+  <div class="conteneur page">
+    <a href={lien('')}>Retour à l'accueil</a>
+    <h1>Mentions légales</h1>
+
+    <h2>Éditrice du site</h2>
+    <p>{moi.nom}, {moi.ville}<br />Contact : <a href={`mailto:${moi.email}`}>{moi.email}</a></p>
+
+    <h2>Hébergement</h2>
+    <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>Ce site ne collecte aucune donnée personnelle et ne dépose aucun cookie de mesure d'audience. Le lecteur du podcast n'est chargé depuis Spotify que si vous cliquez sur « Écouter un épisode ici » ; Spotify applique alors sa propre politique de confidentialité.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes de ce site sont la propriété de {moi.nom}. Toute reproduction sans autorisation est interdite.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 3rem 5rem; max-width: 48rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 2rem 0 2.5rem; }
+  h2 { font-size: 1.4rem; margin: 2rem 0 0.5rem; }
+  p { max-width: 38rem; }
+</style>

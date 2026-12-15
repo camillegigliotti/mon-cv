@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { realisations, moi } from '../../data/contenu.js';
+import { lien } from '../../utils.js';
+
+export function getStaticPaths() {
+  return realisations.map((r, i) => ({
+    params: { slug: r.slug },
+    props: { cas: r, suivant: realisations[(i + 1) % realisations.length] },
+  }));
+}
+const { cas, suivant } = Astro.props;
+---
+<Base titre={`${cas.nom} | ${moi.nom}`} description={`${cas.resume} ${cas.role}.`}>
+  <article>
+    <header class={`bandeau bandeau--${cas.couleur}`}>
+      <div class="conteneur">
+        <a class="retour" href={lien('#realisations')}>Retour aux réalisations</a>
+        <h1>{cas.nom}</h1>
+        <p class="bandeau__resume">{cas.resume}</p>
+        <p class="bandeau__meta">{cas.role}<br />{cas.dates}, {cas.lieu}</p>
+      </div>
+    </header>
+
+    <div class="conteneur corps">
+      <section>
+        <h2>Le contexte</h2>
+        <p class="lisible">{cas.contexte}</p>
+      </section>
+
+      <section>
+        <h2>Ce que j'ai fait</h2>
+        <ul class="actions lisible">
+          {cas.actions.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Les résultats</h2>
+        <ul class={`resultats resultats--${cas.couleur}`}>
+          {cas.resultats.map((r) => (
+            <li><strong>{r.valeur}</strong> {r.libelle}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="pour-vous">
+        <h2>Ce que ça change pour vous</h2>
+        <p>{cas.pourVous}</p>
+      </section>
+
+      <nav class="suite" aria-label="Étude de cas suivante">
+        <a class={`suite__lien suite__lien--${suivant.couleur}`} href={lien(`realisations/${suivant.slug}/`)}>
+          <span>Histoire suivante</span>
+          <strong>{suivant.nom}</strong>
+        </a>
+        <a class="bouton" href={lien('#contact')}>Parlons de votre produit</a>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .bandeau { padding-block: 2.5rem clamp(3rem, 7vw, 5rem); }
+  .bandeau--framboise { background: var(--framboise); color: var(--blanc); }
+  .bandeau--canard { background: var(--canard); color: var(--blanc); }
+  .bandeau--mimosa { background: var(--mimosa); color: var(--prune); }
+  .retour { display: inline-block; margin-bottom: 2.5rem; font-weight: 600; }
+  .bandeau__resume { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin-top: 1rem; max-width: 28ch; }
+  .bandeau__meta { margin-top: 1.5rem; opacity: 0.9; }
+
+  .corps { padding-block: clamp(3rem, 6vw, 5rem); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .corps h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+  .actions { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .actions li::marker { color: var(--framboise); }
+
+  .resultats {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;
+  }
+  .resultats li { background: var(--blanc); border-radius: 20px; padding: 1.25rem 1.4rem; }
+  .resultats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1.1; }
+  .resultats--framboise strong { color: var(--framboise); }
+  .resultats--canard strong { color: var(--canard); }
+  .resultats--mimosa strong { color: var(--prune); text-decoration: underline 6px var(--mimosa); text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+
+  .pour-vous { background: var(--lavande); border-radius: 28px; padding: clamp(1.5rem, 4vw, 3rem); }
+  .pour-vous p { font-family: var(--serif); font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.35; max-width: 36ch; }
+
+  .suite { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .suite__lien {
+    display: flex; flex-direction: column; text-decoration: none;
+    padding: 1.25rem 1.75rem; border-radius: 20px; min-width: 16rem;
+  }
+  .suite__lien strong { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
+  .suite__lien--framboise { background: var(--framboise); color: var(--blanc); }
+  .suite__lien--canard { background: var(--canard); color: var(--blanc); }
+  .suite__lien--mimosa { background: var(--mimosa); color: var(--prune); }
+</style>
