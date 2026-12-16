@@ -1,20 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import {
-  moi, accroche, idees, situations, atouts, realisations, parcours, formation, audela, boiteAOutils, contact,
+  moi, accroche, situations, atouts, realisations, parcours, formation, audela, boiteAOutils, contact, courbe,
 } from '../data/contenu.js';
 import { lien } from '../utils.js';
 
-// Position de départ "en vrac" de chaque étiquette (avant qu'elles se rangent).
-const enVrac = [
-  { x: '38%', y: '170%', r: '-9deg' },
-  { x: '120%', y: '40%', r: '7deg' },
-  { x: '-30%', y: '-90%', r: '-5deg' },
-  { x: '-90%', y: '120%', r: '10deg' },
-  { x: '-150%', y: '-40%', r: '-8deg' },
-  { x: '-60%', y: '-160%', r: '6deg' },
-];
-const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.length], ordre: i }));
+// Courbe de croissance (une courbe de Bézier) et position des 4 étapes le long de la courbe.
+const P = [[20, 300], [250, 300], [330, 170], [540, 40]];
+const point = (t) => {
+  const u = 1 - t;
+  const c = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return [0, 1].map((k) => c.reduce((acc, ci, i) => acc + ci * P[i][k], 0));
+};
+// Longueur parcourue jusqu'à t (pour synchroniser l'allumage des étapes avec le tracé).
+const N = 400;
+const longueurs = [0];
+for (let i = 1; i <= N; i++) {
+  const [x0, y0] = point((i - 1) / N);
+  const [x1, y1] = point(i / N);
+  longueurs.push(longueurs[i - 1] + Math.hypot(x1 - x0, y1 - y0));
+}
+const total = longueurs[N];
+const positionsT = [0.03, 0.4, 0.68, 0.97];
+const duree = 2.4; // secondes pour tracer la courbe
+const debut = 0.5;
+const etapes = courbe.etapes.map((e, i) => {
+  const t = positionsT[i];
+  const [x, y] = point(t);
+  const fraction = longueurs[Math.round(t * N)] / total;
+  return { ...e, x: x.toFixed(1), y: y.toFixed(1), delai: (debut + fraction * duree).toFixed(2) };
+});
+const chemin = `M ${P[0].join(' ')} C ${P[1].join(' ')}, ${P[2].join(' ')}, ${P[3].join(' ')}`;
+const aire = `${chemin} L ${P[3][0]} 330 L ${P[0][0]} 330 Z`;
 ---
 <Base
   titre={`${moi.nom}, ${moi.poste}`}
@@ -29,26 +46,39 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
       <a class="bouton bouton--clair" href="#contact">{accroche.bouton}</a>
     </div>
 
-    <div class="tableau" data-tableau>
-      <p class="sr-only">Illustration : des idées en vrac qui se rangent dans une feuille de route.</p>
-      <div class="tableau__colonnes" aria-hidden="true">
-        {idees.colonnes.map((titre, c) => (
-          <div class="tableau__colonne">
-            <p class="tableau__titre">{titre}</p>
-            {etiquettes.filter((e) => e.colonne === c).map((e) => (
-              <span
-                class={`etiquette etiquette--${e.couleur}`}
-                style={`--x:${e.x};--y:${e.y};--r:${e.r};--ordre:${e.ordre}`}
-              >{e.texte}</span>
-            ))}
-          </div>
+    <figure class="courbe joue" data-courbe style={`--duree:${duree}s;--debut:${debut}s`}>
+      <svg class="courbe__graphe" viewBox="0 0 560 340" role="img" aria-labelledby="courbe-titre">
+        <title id="courbe-titre">Courbe de croissance d'un produit : cadrage, MVP, lancement, croissance</title>
+        <defs>
+          <linearGradient id="courbe-aire" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4d7cff" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#4d7cff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="courbe-trait" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b0b7f2" />
+            <stop offset="100%" stop-color="#c2f3ff" />
+          </linearGradient>
+        </defs>
+        {[80, 160, 240, 320].map((y) => <line class="courbe__grille" x1="0" x2="560" y1={y} y2={y} />)}
+        <path class="courbe__aire" d={aire} fill="url(#courbe-aire)" />
+        <path class="courbe__trait" d={chemin} pathLength="1" stroke="url(#courbe-trait)" />
+        {etapes.map((e) => (
+          <g class="courbe__point" style={`--delai:${e.delai}s`} transform={`translate(${e.x} ${e.y})`}>
+            <circle class="courbe__halo" r="16" />
+            <circle class="courbe__rond" r="7" />
+          </g>
         ))}
-      </div>
-      <div class="tableau__pied">
-        <p class="tableau__conclusion">{idees.conclusion}</p>
-        <button class="tableau__rejouer" type="button" data-rejouer>Rejouer</button>
-      </div>
-    </div>
+      </svg>
+      <ol class="courbe__etapes">
+        {etapes.map((e) => (
+          <li style={`--delai:${e.delai}s`}>
+            <span class="courbe__nom">{e.nom}</span>
+            <span class="courbe__chiffre">{e.chiffre}</span>
+          </li>
+        ))}
+      </ol>
+      <button class="courbe__rejouer" type="button" data-rejouer>Rejouer</button>
+    </figure>
   </section>
   </div>
 
@@ -188,14 +218,38 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
 </Base>
 
 <script>
-  // Animation d'accueil : le bouton remet les idées en vrac, puis elles se rangent à nouveau.
-  const tableau = document.querySelector('[data-tableau]');
-  const rejouer = document.querySelector('[data-rejouer]');
-  rejouer?.addEventListener('click', () => {
-    tableau.classList.remove('rejoue');
-    void tableau.offsetWidth; // relance l'animation
-    tableau.classList.add('rejoue');
+  // Animation d'accueil : rejouer la courbe.
+  const courbe = document.querySelector('[data-courbe]');
+  document.querySelector('[data-rejouer]')?.addEventListener('click', () => {
+    courbe.classList.remove('joue');
+    void courbe.offsetWidth; // relance les animations
+    courbe.classList.add('joue');
   });
+
+  // Lueur qui suit doucement la souris dans l'accueil (ordinateur uniquement).
+  const fond = document.querySelector('.accueil-fond');
+  const animations = document.documentElement.classList.contains('anime');
+  if (fond && animations && window.matchMedia('(pointer: fine)').matches) {
+    let cible = { x: 75, y: 55 };
+    let actuel = { x: 75, y: 55 };
+    let enCours = false;
+    const suivre = () => {
+      actuel.x += (cible.x - actuel.x) * 0.06;
+      actuel.y += (cible.y - actuel.y) * 0.06;
+      fond.style.setProperty('--mx', `${actuel.x}%`);
+      fond.style.setProperty('--my', `${actuel.y}%`);
+      if (Math.abs(cible.x - actuel.x) > 0.1 || Math.abs(cible.y - actuel.y) > 0.1) {
+        requestAnimationFrame(suivre);
+      } else {
+        enCours = false;
+      }
+    };
+    fond.addEventListener('pointermove', (e) => {
+      const r = fond.getBoundingClientRect();
+      cible = { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
+      if (!enCours) { enCours = true; requestAnimationFrame(suivre); }
+    });
+  }
 
   // Lecteur Spotify chargé seulement au clic (pas de cookies Spotify avant).
   const lecteur = document.querySelector('[data-lecteur]');
@@ -225,79 +279,74 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   }
   .accueil-fond {
     background:
-      radial-gradient(55% 65% at 75% 55%, rgb(77 124 255 / 0.38), transparent 70%),
+      radial-gradient(55% 65% at var(--mx, 75%) var(--my, 55%), rgb(77 124 255 / 0.38), transparent 70%),
       radial-gradient(40% 55% at 15% 100%, rgb(176 183 242 / 0.22), transparent 70%),
       var(--marine);
   }
   .accueil__intro { font-size: 1.15rem; max-width: 34rem; margin: 1.5rem 0 2rem; color: rgb(255 255 255 / 0.78); }
 
-  .tableau {
-    background: var(--blanc);
+  /* Courbe de croissance */
+  .courbe {
+    margin: 0;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
     border-radius: 28px;
-    padding: 1.5rem;
-    color: var(--encre);
-    box-shadow: 0 30px 80px -20px rgb(77 124 255 / 0.55);
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(6px);
   }
-  .tableau__colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-  .tableau__colonne {
-    display: flex; flex-direction: column; gap: 0.6rem;
-    background: var(--brume); border-radius: 16px; padding: 0.9rem 0.6rem; min-height: 12rem;
-  }
-  .tableau__titre {
-    font-family: var(--serif); font-weight: 600; color: var(--marine); font-size: 1.05rem; text-align: center; margin-bottom: 0.3rem;
-    animation: apparaitre 0.5s ease-out 1.9s both;
-  }
-  .etiquette {
-    display: block;
-    font-size: 0.92rem; font-weight: 600; line-height: 1.3;
-    padding: 0.65rem 0.75rem; border-radius: 12px;
-    animation: ranger 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
-    animation-delay: calc(0.7s + var(--ordre) * 0.12s);
-  }
-  .etiquette--bleu { background: var(--bleu-profond); color: var(--blanc); }
-  .etiquette--cyan { background: var(--cyan); color: var(--marine); }
-  .etiquette--sarcelle { background: var(--sarcelle); color: var(--blanc); }
-  .etiquette--brume { background: var(--blanc); color: var(--marine); border: 1px solid var(--violet); }
+  .courbe__graphe { width: 100%; height: auto; display: block; overflow: visible; }
+  .courbe__grille { stroke: rgb(255 255 255 / 0.08); stroke-width: 1; }
+  .courbe__trait { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .courbe__rond { fill: var(--cyan); stroke: var(--marine); stroke-width: 3; }
+  .courbe__halo { fill: rgb(194 243 255 / 0.25); }
 
-  .tableau.rejoue .etiquette { animation-name: ranger-bis; }
-  .tableau.rejoue .tableau__titre { animation-name: apparaitre-bis; animation-delay: 1.5s; }
-  .tableau.rejoue .etiquette { animation-delay: calc(0.3s + var(--ordre) * 0.12s); }
+  .courbe__etapes {
+    list-style: none; padding: 0; margin: 1.25rem 0 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
+  }
+  .courbe__etapes li { border-top: 2px solid var(--cyan); padding-top: 0.6rem; }
+  .courbe__nom { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--blanc); }
+  .courbe__chiffre { display: block; font-size: 0.88rem; line-height: 1.35; color: rgb(255 255 255 / 0.75); margin-top: 0.2rem; }
 
-  @keyframes ranger {
-    from { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-    to { transform: none; }
-  }
-  @keyframes ranger-bis {
-    from { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-    to { transform: none; }
-  }
-  @keyframes apparaitre { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes apparaitre-bis { from { opacity: 0; } to { opacity: 1; } }
-
-  .tableau__pied {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    margin-top: 1rem; min-height: 2.5rem;
-  }
-  .tableau__conclusion {
-    font-family: var(--serif); font-weight: 600; color: var(--marine); font-size: 1.15rem;
-    padding-left: 1.6rem; position: relative;
-    animation: apparaitre 0.6s ease-out 2.3s both;
-  }
-  .tableau__conclusion::before {
-    content: ''; position: absolute; left: 0; top: 0.35em;
-    width: 1rem; height: 0.55rem; border-left: 3px solid var(--sarcelle); border-bottom: 3px solid var(--sarcelle);
-    transform: rotate(-45deg);
-  }
-  .tableau.rejoue .tableau__conclusion { animation-name: apparaitre-bis; animation-delay: 1.9s; }
-  .tableau__rejouer {
-    flex-shrink: 0; background: none; border: 0; padding: 0.25rem 0;
-    font: inherit; font-size: 0.9rem; color: var(--encre-doux);
+  .courbe__rejouer {
+    margin-top: 1rem; background: none; border: 0; padding: 0.25rem 0;
+    font: inherit; font-size: 0.9rem; color: rgb(255 255 255 / 0.7);
     text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
   }
+  .courbe__rejouer:hover { color: var(--blanc); }
+
+  /* Les animations ne jouent que si le visiteur ne les a pas désactivées */
+  :global(.anime) .courbe.joue .courbe__trait {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: tracer var(--duree) cubic-bezier(0.45, 0, 0.25, 1) var(--debut) forwards;
+  }
+  :global(.anime) .courbe.joue .courbe__aire {
+    opacity: 0;
+    animation: apparaitre 1.2s ease-out calc(var(--debut) + var(--duree) * 0.6) forwards;
+  }
+  :global(.anime) .courbe.joue .courbe__rond {
+    transform: scale(0); transform-box: fill-box; transform-origin: center;
+    animation: allumer 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delai) forwards;
+  }
+  :global(.anime) .courbe.joue .courbe__halo {
+    opacity: 0; transform-box: fill-box; transform-origin: center;
+    animation: onde 1.2s ease-out var(--delai) forwards;
+  }
+  :global(.anime) .courbe.joue .courbe__etapes li {
+    opacity: 0.25; border-top-color: rgb(255 255 255 / 0.2);
+    animation: etape 0.6s ease-out var(--delai) forwards;
+  }
+  @keyframes tracer { to { stroke-dashoffset: 0; } }
+  @keyframes apparaitre { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes allumer { to { transform: scale(1); } }
+  @keyframes onde {
+    0% { opacity: 0.9; transform: scale(0.4); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes etape { to { opacity: 1; border-top-color: var(--cyan); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .etiquette, .tableau__titre, .tableau__conclusion { animation: none !important; }
-    .tableau__rejouer { display: none; }
+    .courbe__rejouer { display: none; }
   }
 
   /* ── Situations ─────────────────────── */
@@ -439,9 +488,6 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
     .formation { padding-left: 0; }
   }
   @media (max-width: 520px) {
-    .tableau { padding: 1rem; }
-    .tableau__colonnes { gap: 0.4rem; }
-    .tableau__colonne { padding: 0.6rem 0.35rem; }
-    .etiquette { font-size: 0.8rem; padding: 0.5rem; }
+    .courbe__etapes { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; }
   }
 </style>

@@ -276,3 +276,13 @@ export const boiteAOutils = {
     { titre: 'Méthodes', outils: ['Scrum', 'Shape Up', 'Lean startup', 'OKR'] },
   ],
 };
+
+// La courbe animée de l'accueil : les 4 étapes et leur chiffre clé.
+export const courbe = {
+  etapes: [
+    { nom: 'Cadrage', chiffre: 'Vision et valeur' },
+    { nom: 'MVP', chiffre: '6 mois pour commercialiser' },
+    { nom: 'Lancement', chiffre: '+60 % d’inscriptions' },
+    { nom: 'Croissance', chiffre: '70 % de rétention' },
+  ],
+};
