@@ -68,7 +68,7 @@ export const situations = [
   {
     probleme: "Vous voulez mettre l'IA au service de vos équipes.",
     reponse:
-      "J'intègre l'IA générative dans le cycle produit (discovery, cadrage, user stories, documentation) et j'anime une formation « PM et IA » chez Hubvisory.",
+      "J'intègre l'IA générative dans le cycle produit (discovery, cadrage, user stories, documentation) et j'ai animé une formation « AI PM » pour un client de Hubvisory.",
   },
 ];
 
@@ -175,7 +175,7 @@ export const parcours = [
     dates: 'Aujourd’hui',
     poste: 'Senior Product Manager, expertise IA',
     entreprise: 'Hubvisory',
-    detail: 'Formation « PM et IA » pour les Product Managers, IA générative dans tout le cycle produit.',
+    detail: 'Formation « AI PM » animée pour un client, IA générative dans tout le cycle produit.',
   },
   {
     dates: '2026',
@@ -259,7 +259,7 @@ export const boiteAOutils = {
       'Discovery, cadrage, user stories et documentation assistés par l’IA',
       "Conception d'un agent IA de qualification des besoins : −65 % de temps de qualification",
       'Base de connaissances produit accessible par l’IA à 60 collaborateurs',
-      'Formation « PM et IA » pour les Product Managers chez Hubvisory',
+      'Animation d’une formation « AI PM » pour un client de Hubvisory',
     ],
   },
   ceSite: {
@@ -272,7 +272,7 @@ export const boiteAOutils = {
     { titre: 'Pilotage produit', outils: ['Jira', 'Confluence', 'Notion'] },
     { titre: 'Design et UX', outils: ['Figma'] },
     { titre: 'Data et mesure', outils: ['Amplitude', 'GA4', 'Qubit', 'A/B testing'] },
-    { titre: 'E-commerce', outils: ['Magento', 'SEO'] },
+    { titre: 'E-commerce', outils: ['Magento', 'Sparkow', 'SEO'] },
     { titre: 'Méthodes', outils: ['Scrum', 'Shape Up', 'Lean startup', 'OKR'] },
   ],
 };
