@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import {
-  moi, accroche, idees, situations, atouts, realisations, parcours, formation, audela,
+  moi, accroche, idees, situations, atouts, realisations, parcours, formation, audela, boiteAOutils, contact,
 } from '../data/contenu.js';
 import { lien } from '../utils.js';
 
@@ -21,11 +21,12 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   description="Camille Gigliotti, Senior Product Manager chez Hubvisory à Lille. Lancement de produits, structuration d'équipes produit, e-commerce, expérience utilisateur et IA."
 >
   <!-- Accueil -->
+  <div class="nuit accueil-fond">
   <section class="accueil conteneur">
     <div class="accueil__texte">
       <h1>{accroche.titre}</h1>
       <p class="accueil__intro">{accroche.texte}</p>
-      <a class="bouton" href="#contact">{accroche.bouton}</a>
+      <a class="bouton bouton--clair" href="#contact">{accroche.bouton}</a>
     </div>
 
     <div class="tableau" data-tableau>
@@ -49,13 +50,14 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Ce que je peux faire pour vous -->
   <section id="ce-que-je-fais" class="situations conteneur">
     <h2 data-reveal>Ce que je peux faire pour vous</h2>
     <ul class="situations__liste">
       {situations.map((s, i) => (
-        <li class={`situation situation--${['framboise', 'mimosa', 'canard', 'framboise', 'mimosa'][i]}`} data-reveal-etapes>
+        <li class={`situation situation--${['bleu', 'cyan', 'sarcelle', 'bleu', 'cyan'][i]}`} data-reveal-etapes>
           <h3>{s.probleme}</h3>
           <span class="situation__trait" aria-hidden="true"></span>
           <p>{s.reponse}</p>
@@ -71,7 +73,7 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
       <div class="atouts__grille">
         {atouts.map((a, i) => (
           <div class="atout" data-reveal style={`--delai:${i * 0.15}s`}>
-            <span class={`atout__pastille atout__pastille--${['framboise', 'mimosa', 'canard'][i]}`} aria-hidden="true"></span>
+            <span class={`atout__pastille atout__pastille--${['bleu', 'cyan', 'sarcelle'][i]}`} aria-hidden="true"></span>
             <h3>{a.titre}</h3>
             <p>{a.texte}</p>
           </div>
@@ -98,6 +100,39 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
     </div>
   </section>
 
+  <!-- Boîte à outils -->
+  <section id="boite-a-outils" class="outils conteneur">
+    <h2 data-reveal>Ma boîte à outils</h2>
+    <div class="outils__grille">
+      <div class="outils__ia nuit" data-reveal>
+        <h3>{boiteAOutils.ia.titre}</h3>
+        <ul class="pastilles pastilles--sombre">
+          {boiteAOutils.ia.outils.map((o) => <li>{o}</li>)}
+        </ul>
+        <ul class="outils__usages">
+          {boiteAOutils.ia.usages.map((u) => <li>{u}</li>)}
+        </ul>
+        <div class="outils__site">
+          <h4>{boiteAOutils.ceSite.titre}</h4>
+          <p>{boiteAOutils.ceSite.texte}</p>
+          <ul class="pastilles pastilles--cyan">
+            {boiteAOutils.ceSite.outils.map((o) => <li>{o}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="outils__categories">
+        {boiteAOutils.categories.map((c, i) => (
+          <div class="outils__categorie" data-reveal style={`--delai:${i * 0.08}s`}>
+            <h3>{c.titre}</h3>
+            <ul class="pastilles">
+              {c.outils.map((o) => <li>{o}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Parcours -->
   <section id="parcours" class="parcours conteneur">
     <h2 data-reveal>Mon parcours</h2>
@@ -119,7 +154,7 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   </section>
 
   <!-- Au-delà du produit -->
-  <section id="au-dela" class="audela">
+  <section id="au-dela" class="audela nuit">
     <div class="conteneur audela__grille">
       <div class="podcast">
         <h2>Au-delà du produit</h2>
@@ -144,9 +179,10 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   <!-- Contact -->
   <section id="contact" class="contact">
     <div class="conteneur">
-      <h2 data-reveal>Un produit à lancer, une équipe à structurer&nbsp;? Écrivez-moi.</h2>
-      <a class="contact__email" href={`mailto:${moi.email}`}>{moi.email}</a>
-      <p>{moi.poste} chez {moi.cabinet}, basée à {moi.ville}.</p>
+      <h2 data-reveal>{contact.titre}</h2>
+      <p class="contact__texte">{contact.texte}</p>
+      <a class="contact__email" href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.sujet)}`}>{contact.email}</a>
+      <p class="contact__qui"><strong>{contact.nom}</strong>, {contact.role}</p>
     </div>
   </section>
 </Base>
@@ -187,21 +223,28 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
     align-items: center;
     padding-block: clamp(3rem, 8vw, 7rem) clamp(4rem, 9vw, 8rem);
   }
-  .accueil__intro { font-size: 1.2rem; max-width: 34rem; margin: 1.5rem 0 2rem; color: var(--prune-doux); }
+  .accueil-fond {
+    background:
+      radial-gradient(55% 65% at 75% 55%, rgb(77 124 255 / 0.38), transparent 70%),
+      radial-gradient(40% 55% at 15% 100%, rgb(176 183 242 / 0.22), transparent 70%),
+      var(--marine);
+  }
+  .accueil__intro { font-size: 1.15rem; max-width: 34rem; margin: 1.5rem 0 2rem; color: rgb(255 255 255 / 0.78); }
 
   .tableau {
     background: var(--blanc);
     border-radius: 28px;
     padding: 1.5rem;
-    box-shadow: 0 30px 60px -30px rgb(43 22 56 / 0.35);
+    color: var(--encre);
+    box-shadow: 0 30px 80px -20px rgb(77 124 255 / 0.55);
   }
   .tableau__colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
   .tableau__colonne {
     display: flex; flex-direction: column; gap: 0.6rem;
-    background: var(--papier); border-radius: 16px; padding: 0.9rem 0.6rem; min-height: 12rem;
+    background: var(--brume); border-radius: 16px; padding: 0.9rem 0.6rem; min-height: 12rem;
   }
   .tableau__titre {
-    font-family: var(--serif); font-size: 1.05rem; text-align: center; margin-bottom: 0.3rem;
+    font-family: var(--serif); font-weight: 600; color: var(--marine); font-size: 1.05rem; text-align: center; margin-bottom: 0.3rem;
     animation: apparaitre 0.5s ease-out 1.9s both;
   }
   .etiquette {
@@ -211,10 +254,10 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
     animation: ranger 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
     animation-delay: calc(0.7s + var(--ordre) * 0.12s);
   }
-  .etiquette--framboise { background: var(--framboise); color: var(--blanc); }
-  .etiquette--mimosa { background: var(--mimosa); color: var(--prune); }
-  .etiquette--canard { background: var(--canard); color: var(--blanc); }
-  .etiquette--lavande { background: var(--lavande); color: var(--prune); }
+  .etiquette--bleu { background: var(--bleu-profond); color: var(--blanc); }
+  .etiquette--cyan { background: var(--cyan); color: var(--marine); }
+  .etiquette--sarcelle { background: var(--sarcelle); color: var(--blanc); }
+  .etiquette--brume { background: var(--blanc); color: var(--marine); border: 1px solid var(--violet); }
 
   .tableau.rejoue .etiquette { animation-name: ranger-bis; }
   .tableau.rejoue .tableau__titre { animation-name: apparaitre-bis; animation-delay: 1.5s; }
@@ -236,19 +279,19 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
     margin-top: 1rem; min-height: 2.5rem;
   }
   .tableau__conclusion {
-    font-family: var(--serif); font-size: 1.15rem;
+    font-family: var(--serif); font-weight: 600; color: var(--marine); font-size: 1.15rem;
     padding-left: 1.6rem; position: relative;
     animation: apparaitre 0.6s ease-out 2.3s both;
   }
   .tableau__conclusion::before {
     content: ''; position: absolute; left: 0; top: 0.35em;
-    width: 1rem; height: 0.55rem; border-left: 3px solid var(--canard); border-bottom: 3px solid var(--canard);
+    width: 1rem; height: 0.55rem; border-left: 3px solid var(--sarcelle); border-bottom: 3px solid var(--sarcelle);
     transform: rotate(-45deg);
   }
   .tableau.rejoue .tableau__conclusion { animation-name: apparaitre-bis; animation-delay: 1.9s; }
   .tableau__rejouer {
     flex-shrink: 0; background: none; border: 0; padding: 0.25rem 0;
-    font: inherit; font-size: 0.9rem; color: var(--prune-doux);
+    font: inherit; font-size: 0.9rem; color: var(--encre-doux);
     text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
   }
 
@@ -259,19 +302,19 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
 
   /* ── Situations ─────────────────────── */
   .situations { padding-block: clamp(3rem, 7vw, 6rem); }
-  .situations__liste { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 2px solid var(--prune); }
+  .situations__liste { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 2px solid var(--marine); }
   .situation {
     display: grid; grid-template-columns: 1fr 4rem 1.15fr; gap: 1rem 2rem; align-items: start;
-    padding-block: 1.75rem; border-bottom: 1px solid var(--lavande);
+    padding-block: 1.75rem; border-bottom: 1px solid var(--brume);
   }
-  .situation p { color: var(--prune-doux); max-width: 36rem; }
+  .situation p { color: var(--encre-doux); max-width: 36rem; }
   .situation__trait {
     display: block; height: 4px; border-radius: 4px; margin-top: 0.85rem;
     transform-origin: left center;
   }
-  .situation--framboise .situation__trait { background: var(--framboise); }
-  .situation--mimosa .situation__trait { background: var(--mimosa); }
-  .situation--canard .situation__trait { background: var(--canard); }
+  .situation--bleu .situation__trait { background: var(--bleu); }
+  .situation--cyan .situation__trait { background: var(--violet); }
+  .situation--sarcelle .situation__trait { background: var(--sarcelle); }
 
   /* Animation : le problème apparaît, le trait se dessine, puis la solution arrive */
   :global(.anime) .situation h3 { opacity: 0; transform: translateX(-20px); transition: opacity 0.6s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -282,14 +325,14 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   :global(.anime) .situation:global(.visible) .situation__trait { transform: scaleX(1); }
 
   /* ── Atouts ─────────────────────────── */
-  .atouts { background: var(--lavande); padding-block: clamp(3rem, 7vw, 6rem); }
+  .atouts { background: var(--brume); padding-block: clamp(3rem, 7vw, 6rem); }
   .atouts__grille {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem;
   }
   .atout__pastille { display: block; width: 3.5rem; height: 1.1rem; border-radius: 999px; margin-bottom: 1.25rem; }
-  .atout__pastille--framboise { background: var(--framboise); }
-  .atout__pastille--mimosa { background: var(--mimosa); width: 5rem; }
-  .atout__pastille--canard { background: var(--canard); width: 6.5rem; }
+  .atout__pastille--bleu { background: var(--bleu); }
+  .atout__pastille--cyan { background: var(--violet); width: 5rem; }
+  .atout__pastille--sarcelle { background: var(--sarcelle); width: 6.5rem; }
   .atout h3 { margin-bottom: 0.6rem; }
 
   /* ── Réalisations ───────────────────── */
@@ -304,53 +347,83 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   }
   .cas:first-child { grid-column: 1 / -1; min-height: 22rem; }
   .cas:first-child .cas__resume { font-size: clamp(1.6rem, 3vw, 2.4rem); max-width: 30ch; }
-  .cas--framboise { background: var(--framboise); color: var(--blanc); }
-  .cas--canard { background: var(--canard); color: var(--blanc); }
-  .cas--mimosa { background: var(--mimosa); color: var(--prune); }
+  .cas--bleu { background: var(--bleu-profond); color: var(--blanc); }
+  .cas--bleu h3, .cas--sarcelle h3 { color: var(--blanc); }
+  .cas--sarcelle { background: var(--sarcelle); color: var(--blanc); }
+  .cas--cyan { background: var(--cyan); color: var(--marine); }
   .cas__role { opacity: 0.85; margin-top: 0.25rem; }
-  .cas__resume { font-family: var(--serif); font-size: 1.5rem; line-height: 1.25; }
+  .cas__resume { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; line-height: 1.25; }
   .cas__chiffre { margin-top: auto; }
-  .cas__chiffre strong { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; display: block; line-height: 1; }
+  .cas__chiffre strong { font-family: var(--serif); font-weight: 600; font-size: 2.6rem; display: block; line-height: 1; }
   .cas__lire { font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
   .cas:hover .cas__lire { text-decoration-thickness: 2px; }
+
+  /* ── Boîte à outils ─────────────────── */
+  .outils { padding-block: clamp(3rem, 7vw, 6rem); }
+  .outils__grille {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; margin-top: 2.5rem; align-items: start;
+  }
+  .outils__ia { border-radius: 28px; padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .outils__ia h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .outils__usages { margin: 1.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; color: rgb(255 255 255 / 0.85); }
+  .outils__usages li::marker { color: var(--cyan); }
+  .outils__site {
+    margin-top: 2rem; padding: 1.25rem 1.4rem; border-radius: 20px;
+    background: rgb(255 255 255 / 0.08); border: 1px solid rgb(194 243 255 / 0.35);
+  }
+  .outils__site h4 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--cyan); }
+  .outils__site p { margin: 0.5rem 0 1rem; color: rgb(255 255 255 / 0.85); }
+  .outils__categories { display: grid; gap: 1.25rem; }
+  .outils__categorie { padding: 1.25rem 1.4rem; border-radius: 20px; background: var(--brume); }
+  .outils__categorie h3 { font-size: 1.2rem; }
+
+  .pastilles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+  .pastilles li {
+    padding: 0.35em 0.9em; border-radius: 999px; font-size: 0.95rem; font-weight: 500;
+    background: var(--blanc); color: var(--marine); border: 1px solid rgb(22 33 65 / 0.12);
+  }
+  .pastilles--sombre li { background: rgb(255 255 255 / 0.1); color: var(--blanc); border-color: rgb(255 255 255 / 0.25); }
+  .pastilles--cyan li { background: var(--cyan); color: var(--marine); border-color: var(--cyan); }
 
   /* ── Parcours ───────────────────────── */
   .parcours { padding-block: clamp(3rem, 7vw, 6rem); }
   .frise { list-style: none; padding: 0; margin-top: 2.5rem; }
   .frise__etape {
     display: grid; grid-template-columns: 10rem 1fr; gap: 0.25rem 2rem;
-    padding: 1.25rem 0 1.25rem; border-top: 1px solid var(--lavande);
+    padding: 1.25rem 0 1.25rem; border-top: 1px solid var(--brume);
   }
-  .frise__dates { font-weight: 650; color: var(--framboise); }
+  .frise__dates { font-weight: 650; color: var(--bleu-profond); }
   .frise__etape h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
-  .frise__entreprise { color: var(--prune-doux); }
+  .frise__entreprise { color: var(--encre-doux); }
   .frise__etape p { max-width: 40rem; }
   .frise__lien { display: inline-block; margin-top: 0.4rem; font-weight: 600; }
   .formation {
-    list-style: none; padding: 1.25rem 0 0 12rem; border-top: 1px solid var(--lavande);
-    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--prune-doux);
+    list-style: none; padding: 1.25rem 0 0 12rem; border-top: 1px solid var(--brume);
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--encre-doux);
   }
 
   /* ── Au-delà ────────────────────────── */
-  .audela { background: var(--prune); color: var(--blanc); padding-block: clamp(3rem, 7vw, 6rem); }
+  .audela { color: var(--blanc); padding-block: clamp(3rem, 7vw, 6rem); }
   .audela__grille { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
-  .podcast__nom { font-size: clamp(2rem, 4vw, 3rem); color: var(--mimosa); margin: 2rem 0 0.75rem; }
-  .podcast p { color: var(--lavande); max-width: 32rem; }
+  .podcast__nom { font-size: clamp(2rem, 4vw, 3rem); color: var(--cyan) !important; margin: 2rem 0 0.75rem; }
+  .podcast p { color: var(--brume); max-width: 32rem; }
   .podcast__lecteur { margin-top: 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-  .podcast__spotify { color: var(--lavande); }
+  .podcast__spotify { color: var(--brume); }
   .audela__liste { list-style: none; padding: 0; display: grid; gap: 2rem; align-content: end; }
-  .audela__liste li { border-left: 4px solid var(--framboise); padding-left: 1.25rem; }
-  .audela__liste li:nth-child(2) { border-color: var(--mimosa); }
-  .audela__liste li:nth-child(3) { border-color: #2fa39e; }
+  .audela__liste li { border-left: 4px solid var(--bleu); padding-left: 1.25rem; }
+  .audela__liste li:nth-child(2) { border-color: var(--cyan); }
+  .audela__liste li:nth-child(3) { border-color: var(--violet); }
   .audela__liste h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
-  .audela__liste p { color: var(--lavande); }
+  .audela__liste p { color: var(--brume); }
 
   /* ── Contact ────────────────────────── */
-  .contact { background: var(--mimosa); padding-block: clamp(4rem, 9vw, 7rem); }
+  .contact { background: linear-gradient(135deg, var(--cyan), var(--brume)); padding-block: clamp(4rem, 9vw, 7rem); }
+  .contact__texte { max-width: 36rem; margin-top: 1.5rem; font-size: 1.15rem; }
+  .contact__qui { color: var(--encre-doux); }
   .contact h2 { max-width: 20ch; font-size: clamp(2.2rem, 5vw, 3.8rem); }
   .contact__email {
     display: inline-block; margin: 2rem 0 1rem;
-    font-family: var(--serif); font-size: clamp(1.3rem, 3.2vw, 2.2rem);
+    font-family: var(--serif); font-weight: 600; color: var(--marine); font-size: clamp(1.3rem, 3.2vw, 2.2rem);
     word-break: break-word;
   }
 
@@ -358,6 +431,7 @@ const etiquettes = idees.etiquettes.map((e, i) => ({ ...e, ...enVrac[i % enVrac.
   @media (max-width: 900px) {
     .accueil, .audela__grille { grid-template-columns: 1fr; }
     .situation { grid-template-columns: 1fr; }
+    .outils__grille { grid-template-columns: 1fr; }
     .situation__trait { width: 4rem; margin-top: 0; }
     .atouts__grille { grid-template-columns: 1fr; gap: 2rem; }
     .realisations__grille { grid-template-columns: 1fr; }

@@ -62,9 +62,10 @@ const { cas, suivant } = Astro.props;
 
 <style>
   .bandeau { padding-block: 2.5rem clamp(3rem, 7vw, 5rem); }
-  .bandeau--framboise { background: var(--framboise); color: var(--blanc); }
-  .bandeau--canard { background: var(--canard); color: var(--blanc); }
-  .bandeau--mimosa { background: var(--mimosa); color: var(--prune); }
+  .bandeau--bleu { background: var(--bleu-profond); color: var(--blanc); }
+  .bandeau--bleu h1, .bandeau--sarcelle h1 { color: var(--blanc); }
+  .bandeau--sarcelle { background: var(--sarcelle); color: var(--blanc); }
+  .bandeau--cyan { background: var(--cyan); color: var(--marine); }
   .retour { display: inline-block; margin-bottom: 2.5rem; font-weight: 600; }
   .bandeau__resume { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin-top: 1rem; max-width: 28ch; }
   .bandeau__meta { margin-top: 1.5rem; opacity: 0.9; }
@@ -72,28 +73,29 @@ const { cas, suivant } = Astro.props;
   .corps { padding-block: clamp(3rem, 6vw, 5rem); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
   .corps h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
   .actions { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
-  .actions li::marker { color: var(--framboise); }
+  .actions li::marker { color: var(--bleu); }
 
   .resultats {
     list-style: none; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;
   }
-  .resultats li { background: var(--blanc); border-radius: 20px; padding: 1.25rem 1.4rem; }
-  .resultats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1.1; }
-  .resultats--framboise strong { color: var(--framboise); }
-  .resultats--canard strong { color: var(--canard); }
-  .resultats--mimosa strong { color: var(--prune); text-decoration: underline 6px var(--mimosa); text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+  .resultats li { background: var(--brume); border-radius: 20px; padding: 1.25rem 1.4rem; }
+  .resultats strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 2.4rem; line-height: 1.1; }
+  .resultats--bleu strong { color: var(--bleu-profond); }
+  .resultats--sarcelle strong { color: var(--sarcelle); }
+  .resultats--cyan strong { color: var(--marine); }
+  .resultats--cyan li { background: var(--cyan); }
 
-  .pour-vous { background: var(--lavande); border-radius: 28px; padding: clamp(1.5rem, 4vw, 3rem); }
-  .pour-vous p { font-family: var(--serif); font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.35; max-width: 36ch; }
+  .pour-vous { background: var(--brume); border-radius: 28px; padding: clamp(1.5rem, 4vw, 3rem); }
+  .pour-vous p { font-family: var(--serif); font-weight: 300; color: var(--marine); font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.35; max-width: 36ch; }
 
   .suite { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .suite__lien {
     display: flex; flex-direction: column; text-decoration: none;
     padding: 1.25rem 1.75rem; border-radius: 20px; min-width: 16rem;
   }
-  .suite__lien strong { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
-  .suite__lien--framboise { background: var(--framboise); color: var(--blanc); }
-  .suite__lien--canard { background: var(--canard); color: var(--blanc); }
-  .suite__lien--mimosa { background: var(--mimosa); color: var(--prune); }
+  .suite__lien strong { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; }
+  .suite__lien--bleu { background: var(--bleu-profond); color: var(--blanc); }
+  .suite__lien--sarcelle { background: var(--sarcelle); color: var(--blanc); }
+  .suite__lien--cyan { background: var(--cyan); color: var(--marine); }
 </style>

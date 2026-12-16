@@ -1,6 +1,7 @@
 ---
-import '@fontsource/young-serif';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/frank-ruhl-libre/300.css';
+import '@fontsource/frank-ruhl-libre/600.css';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
@@ -18,7 +19,7 @@ const { titre, description } = Astro.props;
     <meta property="og:title" content={titre} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#2b1638" />
+    <meta name="theme-color" content="#162141" />
     <script is:inline>
       // Les animations ne s'activent que si le visiteur ne les a pas désactivées sur son appareil.
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

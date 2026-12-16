@@ -3,17 +3,21 @@
    Pour changer une couleur partout, modifie-la ici.
    ───────────────────────────────────────────── */
 :root {
-  --prune: #2b1638;       /* texte et fonds sombres */
-  --prune-doux: #5b4a66;  /* texte secondaire */
-  --papier: #f6f3fa;      /* fond de page */
+  /* Couleurs inspirées de l'identité Hubvisory */
+  --marine: #162141;        /* bleu nuit : fonds sombres et titres */
+  --encre: #1d2c4e;         /* texte courant */
+  --encre-doux: #5f6b80;    /* texte secondaire */
+  --fond: #ffffff;          /* fond de page */
   --blanc: #ffffff;
-  --lavande: #e4daf0;
-  --framboise: #c72a60;
-  --mimosa: #f4c542;
-  --canard: #0f6e6b;
+  --brume: #e9ebfb;         /* fond bleuté clair */
+  --bleu: #4d7cff;          /* bleu vif, l'accent signature */
+  --bleu-profond: #21429c;  /* bleu soutenu, pour les fonds avec texte blanc */
+  --cyan: #c2f3ff;          /* cyan clair */
+  --sarcelle: #066b6b;      /* bleu-vert */
+  --violet: #b0b7f2;        /* lueur violette */
 
-  --serif: 'Young Serif', Georgia, serif;
-  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --serif: 'Frank Ruhl Libre', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
 
   --largeur: 72rem;
   --marge: clamp(1.25rem, 4vw, 3rem);
@@ -29,19 +33,21 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--prune);
-  background: var(--papier);
+  color: var(--encre);
+  background: var(--fond);
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
+  color: var(--marine);
   line-height: 1.12;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); font-weight: 600; }
+h3 { font-weight: 600; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); }
 h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 p { text-wrap: pretty; }
@@ -50,7 +56,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 3px solid var(--framboise);
+  outline: 3px solid var(--bleu);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -73,20 +79,30 @@ img { max-width: 100%; display: block; }
   font-size: 1.05rem;
   padding: 0.85em 1.5em;
   border-radius: 999px;
-  background: var(--prune);
+  background: var(--marine);
   color: var(--blanc);
   text-decoration: none;
-  border: 2px solid var(--prune);
+  border: 2px solid var(--marine);
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-.bouton:hover { background: var(--framboise); border-color: var(--framboise); }
-.bouton--clair { background: var(--mimosa); color: var(--prune); border-color: var(--mimosa); }
-.bouton--clair:hover { background: var(--blanc); border-color: var(--blanc); color: var(--prune); }
+.bouton:hover { background: var(--bleu-profond); border-color: var(--bleu-profond); }
+.bouton--clair { background: var(--blanc); color: var(--marine); border-color: var(--blanc); }
+.bouton--clair:hover { background: var(--cyan); border-color: var(--cyan); color: var(--marine); }
+
+/* Zones sombres façon Hubvisory : bleu nuit avec une lueur bleue et violette */
+.nuit {
+  background:
+    radial-gradient(60% 70% at 75% 30%, rgb(77 124 255 / 0.35), transparent 70%),
+    radial-gradient(45% 60% at 20% 90%, rgb(176 183 242 / 0.22), transparent 70%),
+    var(--marine);
+  color: var(--blanc);
+}
+.nuit h1, .nuit h2, .nuit h3 { color: var(--blanc); }
 
 .lien-evitement {
   position: absolute; left: -999px; top: 0;
-  background: var(--prune); color: var(--blanc); padding: 0.75rem 1rem; z-index: 10;
+  background: var(--marine); color: var(--blanc); padding: 0.75rem 1rem; z-index: 10;
 }
 .lien-evitement:focus { left: 1rem; top: 1rem; }
 

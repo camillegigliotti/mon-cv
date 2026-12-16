@@ -13,6 +13,16 @@ export const moi = {
   email: 'camille.gigliotti@hubvisory.com',
 };
 
+// Les demandes de mission passent par le commercial de Hubvisory.
+export const contact = {
+  titre: 'Un produit à lancer, une équipe à structurer\u00a0? Parlons-en.',
+  texte: "Les demandes de mission passent par Hubert Guislain, le commercial de Hubvisory. Il vous mettra en relation avec moi.",
+  nom: 'Hubert Guislain',
+  role: 'Commercial, Hubvisory',
+  email: 'hubert.guislain@hubvisory.com',
+  sujet: 'Mission avec Camille Gigliotti',
+};
+
 export const accroche = {
   titre: 'Du cadrage à la croissance, des produits pilotés par la valeur.',
   texte:
@@ -25,12 +35,12 @@ export const idees = {
   colonnes: ['Maintenant', 'Ensuite', 'Plus tard'],
   conclusion: 'Une feuille de route claire, partagée par tous.',
   etiquettes: [
-    { texte: 'Le client veut une appli', colonne: 0, couleur: 'framboise' },
-    { texte: 'Et si on testait ?', colonne: 0, couleur: 'mimosa' },
-    { texte: 'Le métier dit autre chose', colonne: 1, couleur: 'canard' },
-    { texte: 'Un MVP en 3 mois', colonne: 1, couleur: 'lavande' },
-    { texte: "On ajoute de l'IA ?", colonne: 2, couleur: 'mimosa' },
-    { texte: 'Refaire le tunnel d’achat', colonne: 2, couleur: 'framboise' },
+    { texte: 'Le client veut une appli', colonne: 0, couleur: 'bleu' },
+    { texte: 'Et si on testait ?', colonne: 0, couleur: 'cyan' },
+    { texte: 'Le métier dit autre chose', colonne: 1, couleur: 'sarcelle' },
+    { texte: 'Un MVP en 3 mois', colonne: 1, couleur: 'brume' },
+    { texte: "On ajoute de l'IA ?", colonne: 2, couleur: 'cyan' },
+    { texte: 'Refaire le tunnel d’achat', colonne: 2, couleur: 'bleu' },
   ],
 };
 
@@ -84,7 +94,7 @@ export const atouts = [
 export const realisations = [
   {
     slug: 'pandi-panda',
-    couleur: 'framboise',
+    couleur: 'bleu',
     nom: 'Pandi-Panda',
     role: 'Cofondatrice, CPO et CMO',
     dates: 'août 2024 à juin 2026',
@@ -111,7 +121,7 @@ export const realisations = [
   },
   {
     slug: 'olympe-legal',
-    couleur: 'canard',
+    couleur: 'sarcelle',
     nom: 'Olympe.legal',
     role: 'First Product Manager',
     dates: 'septembre 2022 à juillet 2024',
@@ -135,7 +145,7 @@ export const realisations = [
   },
   {
     slug: 'du-metier-au-produit',
-    couleur: 'mimosa',
+    couleur: 'cyan',
     nom: 'Du métier au produit',
     role: 'E-merchandiser, relation client, puis Product Analyst',
     dates: '2013 à 2020',
@@ -237,5 +247,32 @@ export const audela = {
       titre: 'Yoga et Pilates',
       texte: "Pour garder l'équilibre, au sens propre comme au figuré.",
     },
+  ],
+};
+
+// La boîte à outils : logiciels, IA et méthodes.
+export const boiteAOutils = {
+  ia: {
+    titre: 'IA générative',
+    outils: ['Claude', 'ChatGPT', 'Gemini', 'Agents IA'],
+    usages: [
+      'Discovery, cadrage, user stories et documentation assistés par l’IA',
+      "Conception d'un agent IA de qualification des besoins : −65 % de temps de qualification",
+      'Base de connaissances produit accessible par l’IA à 60 collaborateurs',
+      'Formation « PM et IA » pour les Product Managers chez Hubvisory',
+    ],
+  },
+  ceSite: {
+    titre: 'Ce site, je l’ai construit avec l’IA',
+    texte:
+      "Je n'avais jamais écrit une ligne de code. J'ai conçu ce site avec Claude, l'assistant IA d'Anthropic : positionnement, structure, design et code. Il est développé avec Astro et publié avec GitHub.",
+    outils: ['Claude', 'Astro', 'VS Code', 'GitHub'],
+  },
+  categories: [
+    { titre: 'Pilotage produit', outils: ['Jira', 'Confluence', 'Notion'] },
+    { titre: 'Design et UX', outils: ['Figma'] },
+    { titre: 'Data et mesure', outils: ['Amplitude', 'GA4', 'Qubit', 'A/B testing'] },
+    { titre: 'E-commerce', outils: ['Magento', 'SEO'] },
+    { titre: 'Méthodes', outils: ['Scrum', 'Shape Up', 'Lean startup', 'OKR'] },
   ],
 };
