@@ -16,9 +16,9 @@ export const moi = {
 // Les demandes de mission passent par le commercial de Hubvisory.
 export const contact = {
   titre: 'Un produit à lancer, une équipe à structurer\u00a0? Parlons-en.',
-  texte: "Les demandes de mission passent par Hubert Guislain, le commercial de Hubvisory. Il vous mettra en relation avec moi.",
+  texte: "Les demandes de mission passent par Hubert Guislain, Business Manager chez Hubvisory. Il vous mettra en relation avec moi.",
   nom: 'Hubert Guislain',
-  role: 'Commercial, Hubvisory',
+  role: 'Business Manager, Hubvisory',
   email: 'hubert.guislain@hubvisory.com',
   sujet: 'Mission avec Camille Gigliotti',
 };
